@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://toolgenie.vercel.app/sitemap.xml
+
+# Tools
+Allow: /tools/
