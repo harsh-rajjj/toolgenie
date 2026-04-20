@@ -1,6 +1,7 @@
 'use client';
 
 import { useState, useEffect, useRef, useCallback } from 'react';
+import { getConsent, CONSENT_EVENT } from './consent';
 
 const NAMESPACE = 'tg_values_';
 
@@ -12,6 +13,9 @@ const NAMESPACE = 'tg_values_';
  * - SSR-safe: returns defaultValue on server, hydrates on client
  * - Handles localStorage quota exceeded gracefully
  * - Handles corrupted JSON gracefully (falls back to default)
+ * - DPDP-gated: falls back to plain useState until the user has granted
+ *   consent. When consent flips to 'accepted', we start writing; we do NOT
+ *   read anything written before consent existed (there shouldn't be any).
  *
  * Usage: Replace `useState(5000)` with `usePersistedState('sip-monthly', 5000)`
  */
@@ -21,9 +25,10 @@ export function usePersistedState<T>(
 ): [T, (value: T | ((prev: T) => T)) => void] {
   const storageKey = `${NAMESPACE}${key}`;
 
-  // Initialize from localStorage (client only)
+  // Initialize from localStorage (client only, and only if consent granted)
   const [value, setValue] = useState<T>(() => {
     if (typeof window === 'undefined') return defaultValue;
+    if (getConsent() !== 'accepted') return defaultValue;
     try {
       const stored = localStorage.getItem(storageKey);
       if (stored === null) return defaultValue;
@@ -44,9 +49,10 @@ export function usePersistedState<T>(
   const valueRef = useRef(value);
   valueRef.current = value;
 
-  // Debounced write to localStorage
+  // Debounced write to localStorage (guarded by consent)
   useEffect(() => {
     if (typeof window === 'undefined') return;
+    if (getConsent() !== 'accepted') return;
 
     // Clear any existing timer
     if (timerRef.current) {
@@ -69,6 +75,24 @@ export function usePersistedState<T>(
       }
     };
   }, [value, storageKey]);
+
+  // When consent flips from 'unset'/'rejected' to 'accepted', flush the
+  // current in-memory value so it's remembered on the next reload. We
+  // deliberately don't re-read from storage — the in-memory value is the
+  // newer source of truth.
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const onConsentChange = () => {
+      if (getConsent() !== 'accepted') return;
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(valueRef.current));
+      } catch {
+        // swallow
+      }
+    };
+    window.addEventListener(CONSENT_EVENT, onConsentChange);
+    return () => window.removeEventListener(CONSENT_EVENT, onConsentChange);
+  }, [storageKey]);
 
   // Setter that supports both direct value and updater function
   const setPersistedValue = useCallback(

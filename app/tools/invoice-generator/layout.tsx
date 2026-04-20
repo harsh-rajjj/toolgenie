@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import ToolSchema from '@/components/ToolSchema';
 
 export const metadata: Metadata = {
   title: 'Free Invoice Generator - Create Professional Invoices Online | ToolGenie',
@@ -13,33 +14,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "BreadcrumbList",
-            "itemListElement": [
-              { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://toolgenie.vercel.app" },
-              { "@type": "ListItem", "position": 2, "name": "Invoice Generator", "item": "https://toolgenie.vercel.app/tools/invoice-generator" }
-            ]
-          }),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify({
-            "@context": "https://schema.org",
-            "@type": "WebApplication",
-            "name": "Invoice Generator",
-            "url": "https://toolgenie.vercel.app/tools/invoice-generator",
-            "applicationCategory": "BusinessApplication",
-            "operatingSystem": "Any",
-            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-          }),
-        }}
-      />
+      <ToolSchema slug="invoice-generator" />
       {children}
     </>
   );
