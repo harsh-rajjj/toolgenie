@@ -4,6 +4,8 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import CommandPalette from '@/components/CommandPalette';
 import FloatingOrbs from '@/components/FloatingOrbs';
+import ConsentBanner from '@/components/ConsentBanner';
+import AnalyticsScripts from '@/components/AnalyticsScripts';
 import { ToastProvider } from '@/components/Toast';
 
 export const metadata: Metadata = {
@@ -42,18 +44,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preload" as="style" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
         <link rel="stylesheet" href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css" />
 
-        {/* Google AdSense */}
-        {process.env.NEXT_PUBLIC_ADSENSE_ID && (
-          <script async src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_ADSENSE_ID}`} crossOrigin="anonymous" />
-        )}
-
-        {/* Google Analytics 4 */}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <script async src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`} />
-            <script dangerouslySetInnerHTML={{ __html: `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${process.env.NEXT_PUBLIC_GA_ID}');` }} />
-          </>
-        )}
+        {/* AdSense + GA4 scripts are loaded by <AnalyticsScripts /> in <body>
+            only after the user accepts cookie consent (DPDP Act 2023). */}
 
         {/* JSON-LD Organization Schema */}
         <script
@@ -75,12 +67,14 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body>
+        <AnalyticsScripts />
         <ToastProvider>
           <FloatingOrbs />
           <Header />
           <CommandPalette />
           <main>{children}</main>
           <Footer />
+          <ConsentBanner />
         </ToastProvider>
       </body>
     </html>

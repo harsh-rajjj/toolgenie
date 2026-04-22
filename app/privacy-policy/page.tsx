@@ -26,32 +26,26 @@ export default function PrivacyPolicyPage() {
           <h3>Data You Provide to Our Tools</h3>
           <p>When you use our tools (calculators, formatters, compressors, etc.), all data processing happens <strong>entirely in your browser</strong>. Your data - including text, numbers, images, and files - is never sent to our servers. We do not collect, store, or have access to any data you input into our tools.</p>
 
-          <h3>Analytics Data</h3>
-          <p>We may collect anonymous, aggregated usage data to understand which tools are popular and improve our service. This includes:</p>
+          <h2>Data Collected Only After You Accept Consent</h2>
+          <p>When you visit ToolGenie you will see a cookie consent banner. Until you press <strong>Accept</strong>, we do not load analytics or advertising scripts, and we do not write calculator inputs to your browser&apos;s local storage. In line with India&apos;s Digital Personal Data Protection Act, 2023 (DPDP Act), the following is collected <em>only</em> after you grant consent:</p>
           <ul>
-            <li>Pages visited (anonymous page view counts)</li>
-            <li>General geographic region (country-level, not precise location)</li>
-            <li>Browser type and device category</li>
+            <li><strong>Calculator inputs saved locally:</strong> Numbers you type into tools (e.g. loan amount, interest rate, tenure) are written to your browser&apos;s <code>localStorage</code> under the <code>tg_values_*</code> namespace so the tool remembers them on your next visit. This data never leaves your device.</li>
+            <li><strong>Google Analytics 4 cookies:</strong> The <code>_ga</code> and <code>_ga_*</code> cookies record anonymous, aggregated usage such as pages visited, country-level region, and device category. Used to understand which tools are popular.</li>
+            <li><strong>Google AdSense cookies:</strong> Google&apos;s advertising cookies are used by our ad partner to serve relevant ads and measure ad performance. You can review and opt out at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</li>
           </ul>
-          <p>This data is fully anonymous and cannot be used to identify individual users.</p>
+          <p>If you press <strong>Reject</strong>, none of the above is loaded or stored; the site continues to work but calculators will not remember your inputs between visits.</p>
 
-          <h2>Cookies</h2>
-          <p>We may use cookies for:</p>
+          <h2>How to Withdraw Consent</h2>
+          <p>You can withdraw consent at any time by clearing ToolGenie&apos;s site data in your browser:</p>
           <ul>
-            <li><strong>Essential cookies:</strong> Required for the website to function properly</li>
-            <li><strong>Analytics cookies:</strong> Help us understand how visitors interact with our website</li>
-            <li><strong>Advertising cookies:</strong> Used by our advertising partners (e.g., Google AdSense) to serve relevant ads</li>
+            <li><strong>Chrome / Edge:</strong> Settings &rarr; Privacy and security &rarr; Cookies and other site data &rarr; See all site data &rarr; search &quot;toolgenie&quot; &rarr; Remove.</li>
+            <li><strong>Firefox:</strong> Settings &rarr; Privacy &amp; Security &rarr; Cookies and Site Data &rarr; Manage Data &rarr; search &quot;toolgenie&quot; &rarr; Remove Selected.</li>
+            <li><strong>Safari:</strong> Settings &rarr; Privacy &rarr; Manage Website Data &rarr; search &quot;toolgenie&quot; &rarr; Remove.</li>
           </ul>
+          <p>Once site data is cleared, the consent banner will appear again on your next visit so you can make a fresh choice.</p>
 
-          <h2>Third-Party Services</h2>
-          <p>We may use the following third-party services:</p>
-          <ul>
-            <li><strong>Google AdSense:</strong> For displaying advertisements. Google may use cookies to serve ads based on your browsing history. You can opt out at <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ad Settings</a>.</li>
-            <li><strong>Google Analytics:</strong> For anonymous website traffic analysis.</li>
-          </ul>
-
-          <h2>Your Rights</h2>
-          <p>Since we don&apos;t collect personal data through our tools, there&apos;s typically no user data to request, modify, or delete. For any privacy concerns, please contact us.</p>
+          <h2>Your Rights Under the DPDP Act</h2>
+          <p>As a Data Principal under the DPDP Act 2023 you have the right to access, correct, update, or erase personal data we hold about you, and to withdraw consent. Because we only process data in your browser after explicit consent, most of this data is under your direct control via the steps above. For anything else, please contact us.</p>
 
           <h2>Children&apos;s Privacy</h2>
           <p>Our website is suitable for users of all ages. We do not knowingly collect personal information from children under 13.</p>

@@ -1,4 +1,5 @@
-﻿import type { Metadata } from 'next';
+import type { Metadata } from 'next';
+import ToolSchema from '@/components/ToolSchema';
 
 export const metadata: Metadata = {
   title: 'Free SIP Calculator - Mutual Fund Returns Calculator | ToolGenie',
@@ -9,26 +10,7 @@ export const metadata: Metadata = {
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
-        "@context": "https://schema.org", "@type": "WebApplication",
-        "name": "SIP Calculator", "url": "https://toolgenie.vercel.app/tools/sip-calculator",
-        "description": "Calculate returns on SIP mutual fund investments with interactive charts.",
-        "applicationCategory": "FinanceApplication", "operatingSystem": "All",
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-      })}} />
-      
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: '{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://toolgenie.vercel.app"},{"@type":"ListItem","position":2,"name":"SIP Calculator","item":"https://toolgenie.vercel.app/tools/sip-calculator"}]}',
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: '{"@context":"https://schema.org","@type":"WebApplication","name":"SIP Calculator","url":"https://toolgenie.vercel.app/tools/sip-calculator","applicationCategory":"UtilityApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}',
-        }}
-      />
+      <ToolSchema slug="sip-calculator" />
       {children}
     </>
   );
